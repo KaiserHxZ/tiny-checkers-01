@@ -80,6 +80,7 @@ def app(b,m):
  return b
 
 def ev(b,me):
+ # material + tempo: men count, kings 160, rank advance, centre files
  s=0
  for q,p in b.items():
   if p=='.':continue
@@ -99,15 +100,6 @@ def search(b,s,me,depth):
   v=-neg(app(b,m),'w' if s=='b' else 'b',me,depth-1,-1e9,-a)
   if v>a:a=v;bm=m
  return bm
-def neg(b,s,me,d,a,bta):
- ms=gen(b,s)
- if not ms:return -1e6 if s==me else 1e6
- if d<=0:return ev(b,me)
- for m in ms:
-  v=-neg(app(b,m),'w' if s=='b' else 'b',me,d-1,-bta,-a)
-  if v>a:a=v
-  if a>=bta:break
- return a
 
 me=None
 g=P("/game",{})

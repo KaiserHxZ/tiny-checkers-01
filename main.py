@@ -95,6 +95,7 @@ def ev(b,me):
  return s
 
 def search(b,s,me,depth):
+ # negamax root: pick the best of the legal moves at the given depth
  a=-1e9;bm=None
  for m in gen(b,s):
   v=-neg(app(b,m),'w' if s=='b' else 'b',me,depth-1,-1e9,-a)

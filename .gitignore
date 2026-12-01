@@ -1,1 +1,7 @@
 core.*
+__pycache__/
+*.py[cod]
+.env*
+*keypair*.json
+node_modules/
+transcripts*.tar.gz
